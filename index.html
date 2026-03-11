@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gym Plan">
+  <meta name="theme-color" content="#141414">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Gym – Lifting Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="offlineBadge" class="offline-badge">OFFLINE — QUEUED</div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Empty state when no script URL -->
+  <div id="emptyState" class="empty-state" style="display:none;">
+    <div class="empty-state-inner">
+      <h1 class="empty-title">Connect your sheet</h1>
+      <p class="empty-desc">Paste your Google Apps Script Web App URL in Settings to load your workout plan.</p>
+      <button type="button" class="empty-cta" id="emptyStateSettingsBtn">Open Settings</button>
+      <p class="empty-docs"><a href="docs/TEMPLATE_STRUCTURE.md" target="_blank" rel="noopener">How to set up the sheet</a></p>
+    </div>
+  </div>
+
+  <!-- Main app (when connected) -->
+  <div id="appShell" style="display:none;">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="week-label" id="weekLabel">—</div>
+          <div class="day-title" id="dayTitle">—</div>
+        </div>
+        <div class="header-actions">
+          <input type="date" id="datePicker" class="date-picker" title="Logging date">
+          <button type="button" class="icon-btn" id="settingsBtn" title="Settings">&#9881;</button>
+        </div>
+      </div>
+      <div class="routine-row">
+        <label for="routineSelect" class="routine-label">Routine</label>
+        <select id="routineSelect" class="routine-select"></select>
+      </div>
+      <div id="navGrid" class="nav-grid"></div>
+      <div class="progress-row">
+        <div class="progress-bar-wrap">
+          <div class="progress-info">
+            <span id="setCount">0/0 sets</span>
+            <span id="setPct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <button type="button" class="ctrl-btn" id="workoutTimer">START</button>
+      </div>
+    </header>
+    <div id="pullIndicator" class="pull-indicator" style="height:0;overflow:hidden"></div>
+    <main class="content" id="content"></main>
+    <div class="rest-timer" id="restTimer" style="display:none;"></div>
+  </div>
+
+  <!-- Settings panel -->
+  <div id="settingsPanel" class="settings-panel" style="display:none;">
+    <div class="settings-inner">
+      <h2 class="settings-title">Settings</h2>
+      <label for="scriptUrlInput" class="settings-label">Apps Script Web App URL</label>
+      <input type="url" id="scriptUrlInput" class="settings-input" placeholder="https://script.google.com/...">
+      <p class="settings-hint">Deploy your sheet's script as Web app (Anyone), then paste the URL here.</p>
+      <button type="button" class="settings-save" id="settingsSaveBtn">Save</button>
+      <button type="button" class="settings-close" id="settingsCloseBtn">Close</button>
+      <p class="settings-hint" style="margin-top:16px">Clear cached plan and log data (use if sheet structure changed). Your script URL and progress are kept.</p>
+      <button type="button" class="settings-clear-cache" id="settingsClearCacheBtn">Clear cache</button>
+      <p class="settings-docs"><a href="docs/TEMPLATE_STRUCTURE.md" target="_blank" rel="noopener">Sheet template guide</a></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
